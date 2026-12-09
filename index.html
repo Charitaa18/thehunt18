@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treasure Hunts</title>
+<meta name="claude:search" content="A home page that lists treasure hunts and clue hunts. Each hunt is a card that opens its own page; the first is SK Gridlock, a Manhattan puzzle hunt on a 3D map. Black, white and grey with a pastel orange accent, like a members' noticeboard for a secret society.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed and inviting, a noticeboard of sealed envelopes.
+   IDEA: each hunt is a sealed case-file card on a black table.
+   PICTURE: a large card per hunt, with a drawn compass rose and an orange route line across it.
+   COLOUR and TYPE: black, greys, white, one pastel orange (#ffb48a); Cinzel titles, Inter text.
+   LAYOUT: one centred column, title, then a grid of hunt cards that grows as hunts are added. */
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#151515;--line:#2c2c2c;--ink:#efefef;--mute:#a0a0a0;--or:#ffb48a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(32px,6vw,72px) max(4vw,16px)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header h1{font-size:clamp(36px,6vw,52px);letter-spacing:.03em}
+header p{color:var(--mute);margin:10px 0 0;max-width:52ch}
+.notes{margin:18px 0 0;padding-left:1.2em;color:var(--mute);max-width:60ch}.notes li{margin:4px 0}.notes strong{color:var(--ink)}
+.disc{font-family:Cinzel,Georgia,serif;font-size:18px;color:var(--or)!important;margin-top:16px!important}
+.streak{height:3px;margin:26px 0 34px;background:linear-gradient(90deg,var(--or),#ffd3b8 40%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.hunt{display:block;color:inherit;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s,transform .2s}
+.hunt:hover{border-color:var(--or);transform:translateY(-3px)}
+.hunt svg{display:block;width:100%;height:auto;background:#0e0e0e}
+.hunt .b{padding:18px 20px 20px}
+.hunt .tag{font:600 13px 'JetBrains Mono',monospace;color:var(--or)}
+.hunt h2{font-size:26px;margin:4px 0 8px}
+.hunt p{margin:0;color:var(--mute);font-size:15px}
+.hunt .go{display:inline-block;margin-top:14px;color:var(--or);font-weight:600}
+.soon{display:grid;place-items:center;min-height:260px;border:1px dashed #333;border-radius:10px;color:#666;text-align:center;padding:20px}
+footer{margin-top:40px;color:#666;font-size:13px}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Treasure Hunts</h1>
+    <p>Sealed clues, locked in order. Pick a hunt to begin.</p>
+    <ul class="notes"><li><strong>You have 2 hours.</strong> The clock starts when you open the gate. Refreshing keeps your place, but closing the tab wipes your progress and you start again from the beginning.</li>
+    <li>Each hunt needs a start code to begin.</li></ul>
+    <p class="disc">Hope you crackpots have fun.</p>
+  </header>
+  <div class="streak"></div>
+  <div class="grid">
+    <a class="hunt" href="sk-gridlock.html">
+      <svg viewBox="0 0 400 200" role="img" aria-label="A grey street grid with an orange route winding up to a star">
+        <g stroke="#262626" stroke-width="6">
+          <path d="M0 40H400M0 90H400M0 140H400M0 190H400"/><path d="M60 0V200M150 0V200M240 0V200M330 0V200"/>
+        </g>
+        <path d="M30 190 V140 H150 V90 H240 V40 H330" fill="none" stroke="#ffb48a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="30" cy="190" r="7" fill="#efefef"/>
+        <path d="M330 22l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#ffb48a"/>
+      </svg>
+      <div class="b">
+        <div class="tag">SK</div>
+        <h2>SK Gridlock</h2>
+        <p>Twelve locks across Manhattan, from the Battery to Times Square, on a 3D map of the island. Two-hour time limit.</p>
+        <span class="go">Open the hunt →</span>
+      </div>
+    </a>
+    <div class="soon">More hunts coming soon.</div>
+  </div>
+  <footer>Progress in each hunt lasts until its tab is closed.</footer>
+</div>
+</body>
+</html>
